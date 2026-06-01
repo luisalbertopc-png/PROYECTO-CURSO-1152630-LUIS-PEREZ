@@ -1,0 +1,46 @@
+-J-Duser.language=
+-J-Duser.country=
+@options
+@packages
+--no-fonts
+-encoding
+'UTF-8'
+-protected
+--release
+21
+-sourcepath
+'/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/src/main/java:/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/generated-sources/annotations'
+-author
+-bottom
+'Copyright &#169; 2026. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs'
+-docencoding
+'UTF-8'
+-doctitle
+'PROYECTO_SEMESTRE_LUIS_Y_JESUS 1.0-SNAPSHOT API'
+-use
+-version
+-windowtitle
+'PROYECTO_SEMESTRE_LUIS_Y_JESUS 1.0-SNAPSHOT API'
+NEGOCIO
+PRESENTACION
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/src/main/java = 1780203337000
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/generated-sources/annotations = 1780207849187
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/tag-search-index.js = 1780207856684
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/overview-tree.html = 1780207856653
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/module-search-index.js = 1780207856683
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/index.html = 1780207856656
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/package-search-index.js = 1780207856684
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/serialized-form.html = 1780207856584
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/index-all.html = 1780207856702
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/allpackages-index.html = 1780207856683
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/member-search-index.js = 1780207856684
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/overview-summary.html = 1780207856705
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/help-doc.html = 1780207856707
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/element-list = 1780207856464
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/search.html = 1780207856704
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/allclasses-index.html = 1780207856680
+/Users/luis/Documents/NetBeansProjects/PROYECTO SEMESTRE LUIS PEREZ 1152630/target/reports/apidocs/type-search-index.js = 1780207856684
