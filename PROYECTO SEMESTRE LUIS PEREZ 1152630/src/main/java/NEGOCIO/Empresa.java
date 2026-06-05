@@ -83,14 +83,17 @@ cargarSalidasBase();
         return "BUS CREADO CORRECTAMENTE";
     }
 
-    public String crearCliente(String cedula, String nombre){
-            if (existeCliente(cedula)) {
-                return "CEDULA YA EXISTE EN OTRA PERSONA";
-            }
+    public String crearCliente(String cedula, String nombre,String correo){
+            if (correo.contains("@gmail.com")){
+             
+                if (existeCliente(cedula)) {
+                    return "CEDULA YA EXISTE EN OTRA PERSONA";
+                }
         
-    this.myClientes.add(new Cliente(cedula,nombre));
-    return "PERSONA CREADA CORRECTAMENTE";
-    
+                this.myClientes.add(new Cliente(cedula,nombre,correo));
+                return "PERSONA CREADA CORRECTAMENTE";
+            }
+            return "CORREO NO VALIDO";
     }
     public String crearRuta(String origen,String destino,String precio){
             if (existeRuta(destino)) {
@@ -160,7 +163,7 @@ cargarSalidasBase();
     
     private Salida buscarSalida(int numerosalida){
         for (Salida s:mySalidas){
-            if (s.getIdsalida()==numerosalida) {
+            if (s.getIdsalida()==numerosalida&&s.getEstado().equalsIgnoreCase("PROGRAMADA")) {
                 return s;
             }
         }
@@ -336,14 +339,27 @@ cargarSalidasBase();
         return "Caja abierta con $"+this.cajainicial;
     }
     
+    private int asientoClienteSalida(String cedula,Salida s){
+        int cat=0;
+        for (Tiquete t:myTiquetes){
+            if (t.getSalida()==s&&t.getMyCliente().getcedula().equalsIgnoreCase(cedula)&&t.getEstado().equalsIgnoreCase("VIGENTE")) {
+                cat++;
+            }
+        }
+            return cat;
+    }
     public String venderTiquete(int idSalida, String cedula,int numeroAsiento){
     Salida s=buscarSalida(idSalida);
         if (s==null){
-        return "Salida no encontrada o cancelada";
+        return "Salida no encontrada o cancelada o enviada";
         }
     Cliente c=buscarCliente(cedula);
         if (c==null){
             return "Cliente no encontrado";
+        }
+        
+        if (asientoClienteSalida(cedula, s)>=2) {
+            return "EL CLIENTE YA COMPRO 2 ASIENTOS";
         }
                         Asiento a=s.getMyBus().getMyasientos(numeroAsiento-1);
                         if (a.getEstado().equalsIgnoreCase("OCUPADO")){
@@ -352,7 +368,7 @@ cargarSalidasBase();
                         if (s.ventaAsiento()) {
                             a.setEstado("OCUPADO");
                             myTiquetes.add(new Tiquete(s,a,(this.myTiquetes.size()+1),c));
-                            venta=venta+myTiquetes.getLast().getPrecio();
+                            this.venta=this.venta+myTiquetes.getLast().getPrecio();
                             return "VENTA EXITOSA"+"\n"+myTiquetes.getLast().toString();
                         }
                         return "No hay asientos disponibles";
@@ -400,9 +416,6 @@ cargarSalidasBase();
     Salida s=buscarSalida(idSalida);
         if (s!=null){
             String cadString="SALIDA CANCELADA CORRECTAMENTE "+s.toString();
-                if (s.getEstado().equalsIgnoreCase("CANCELADA")) {
-                   return "SALIDA YA CANCELADA";
-                }
                 int reprogramados=0;
                 int cancelados=0;
                 s.cancelarSalida();
@@ -410,14 +423,16 @@ cargarSalidasBase();
                         Salida salida=buscarSalidaReprogramar(t);
                         cadString=cadString+"\n"+t.reporte();
                         if (salida!=null){
-                        t.setAsiento(salida.getMyBus().getMyasientos(salida.getAsientoLibre()));
-                        salida.getMyBus().getMyasientos(salida.getAsientoLibre()).setEstado("OCUPADO");
+                        int indice=salida.getAsientoLibre();
+                        t.setAsiento(salida.getMyBus().getMyasientos(indice));
+                        salida.getMyBus().getMyasientos(indice).setEstado("OCUPADO");
                         t.setSalida(salida);
+                        salida.ventaAsiento();
                         reprogramados++;
-                        cadString=cadString+"REPROGRAMADO: "+t.getAsiento();
+                        cadString=cadString+"REPROGRAMADO: SILLA:"+t.getAsiento().getNumero();
                         }
                         else{
-                        t.setEstado("REMBOLSADO");
+                        t.setEstado("REEMBOLSADO");
                         reembolso=reembolso+t.getPrecio();
                         cancelados++; 
                         cadString=cadString+"REEMBOLSADO: (sin cupo)";
@@ -427,7 +442,7 @@ cargarSalidasBase();
                             "\nTIQUETES CANCELADOS"+cancelados;
                     return cadString;
         }
-        return "Salida no encontrada";
+        return "Salida no encontrada o ya cancelada";
     }
     
     private Float totalVentasPorRuta(Ruta r) {
@@ -486,5 +501,102 @@ cargarSalidasBase();
     return cad;
     }
     
+    public String actualizarSalidas(LocalDate DIA){
+        for (Salida salida:mySalidas){
+            salida.salidasAct(DIA);
+        }
+        return "ACTUALIZADO CORRECTAMENTE";
+    }
+    public ArrayList<String> cedulasClientes(){
+        ArrayList<String> cad=new ArrayList<>();
+        for (Cliente c:myClientes){
+            cad.add(c.getcedula());
+        }
+        
+        return cad;
+    }
     
+    private String tiquetesComprados(Cliente c){
+        String cad=" ";
+        for (Tiquete t:myTiquetes){
+            if (t.getMyCliente()==c) {
+                cad=cad+"\nTQ-"+t.getIdtiquete()+"|"+t.getSalida().getMyRuta().getorigen()+"--->"+
+                        t.getSalida().getMyRuta().getdestino()+"|"+t.getSalida().getFechaSalida()+
+                        " "+t.getSalida().getHorasalida()+" BUS: "+t.getSalida().getMyBus().getPlaca()+
+                        " SILLA:"+t.getAsiento().getNumero()+"|"+t.getPrecio()+"\n"+t.getEstado();
+                
+            }
+        }
+        return cad;
+    }
+    
+    private int numeroTiquetesComprados(Cliente c){
+        int totaltiquetes=0;
+        for (Tiquete t:myTiquetes){
+            if (t.getMyCliente()==c) {
+            totaltiquetes++;    
+            }
+        }
+        return totaltiquetes;
+    }
+    
+        private int numeroTiquetesReembolsados(Cliente c){
+        int totaltiquetes=0;
+        for (Tiquete t:myTiquetes){
+            if (t.getMyCliente()==c&&t.getEstado().equalsIgnoreCase("REEMBOLSADO")) {
+            totaltiquetes++;    
+            }
+        }
+        return totaltiquetes;
+        }
+        
+    private String Totales(Cliente c){
+    String cad=" ";
+    Float total=0f;
+    Float reembolso=0f;
+        for (Tiquete t:myTiquetes){
+            if (t.getMyCliente()==c) {
+            total=total+t.getPrecio();
+                if (t.getEstado().equalsIgnoreCase("REEMBOLSADO")) {
+                reembolso=reembolso+t.getPrecio();
+                }
+            }
+        }
+        cad="TOTAL PAGADO: "+total+"\n TOTAL REEMBOLSADO: "+reembolso;
+        
+        return cad;
+    }
+            
+    public String buscarPasajero(String cedula){
+        if (cedula==null) {
+            return "Crear clientes";
+        }
+    Cliente c=buscarCliente(cedula);
+    String cad=" HISTORIAL DEL PASAJERO"+"\n Cedula: "+c.getcedula()+"\n Nombre: "+c.getnombre()+"\n Correo: "+c.getCorreo();
+    cad=cad+"\n TIQUETES COMPRADOS "+"\n"+tiquetesComprados(c);
+    cad=cad+"\nTOTAL TIQUETES COMPRADOS:"+numeroTiquetesComprados(c);
+    cad=cad+"\nTOTAL TIQUETES REEMBOLSADOS:"+numeroTiquetesReembolsados(c);
+
+    cad=cad+"\n"+Totales(c);
+    String USU="NO FRECUENTE";
+        if (numeroTiquetesComprados(c)>=5) {
+        USU="FRECUENTE";
+        }
+    cad=cad+"\nClasificacion calculada: "+USU;
+    return cad;
+    }
+    
+    public String sillasDisponibles(int Idsalida){
+    String cad="______SILLAS DISPONIBLES______";
+    Salida s=buscarSalida(Idsalida);
+        if (s==null) {
+           return "SALIDA NO ENCONTRADA";
+        }
+        for (int i=0;i>s.getMyBus().getCapacidad();i++){
+            if (s.getMyBus().getMyasientos(i).getEstado().equalsIgnoreCase("DISPONIBLE")) {
+                cad=cad+"\n SILLA"+(i+1)+" DISPONIBLE";
+            }
+        }
+        return cad;
+    }
 }

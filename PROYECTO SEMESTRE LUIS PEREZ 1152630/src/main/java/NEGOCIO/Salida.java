@@ -29,7 +29,7 @@ public class Salida {
         this.idsalida = idsalida;
     }
     public String toString(){
-        return "IdSalida: "+idsalida+" Fecha Salida: "+fechaSalida+" Hora: "+horasalida+" Placa bus: "+myBus.getPlaca()+" TipoBus: "+myBus.getTipo()+" Capacidad: "+myBus.getCapacidad()+" Estado: "+myBus.getEstado();
+        return "IdSalida: "+idsalida+" Fecha Salida: "+fechaSalida+" Hora: "+horasalida+" Placa bus: "+myBus.getPlaca()+" TipoBus: "+myBus.getTipo()+" Capacidad: "+myBus.getCapacidad()+" Estado: "+this.estado;
     }
 
     public LocalDate getFechaSalida() {
@@ -92,7 +92,7 @@ public class Salida {
     }
     
     public void saleSalida(){
-    this.estado = "EN VIAJE";
+    this.estado = "EN SERVICIO";
     }
     
     public void llegaSalida(){
@@ -126,4 +126,19 @@ public class Salida {
         return true;
     }
     
+    public void salidasAct(LocalDate dia){
+        if (!this.estado.equalsIgnoreCase("CANCELADA")) {
+        if (this.fechaSalida.equals(dia)||this.fechaSalida.equals(dia.minusDays(1))||this.fechaSalida.equals(dia.minusDays(2))) {
+            this.myBus.setEstado("EN SERVICIO");
+            this.myBus.busLlego(myRuta);
+            
+        }
+        else{ 
+            if(this.fechaSalida.isBefore(dia)){
+            llegaSalida();
+            this.myBus.busVolvio(myRuta);
+              }
+        }
+        }
+    }
 }

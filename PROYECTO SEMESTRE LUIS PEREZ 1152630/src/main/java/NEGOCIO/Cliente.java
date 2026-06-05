@@ -9,12 +9,18 @@ package NEGOCIO;
  * @author luis
  */
 public class Cliente extends Persona{
-    
-    public Cliente(String CEDULA, String NOMBRE) {
+    private String correo;
+    public Cliente(String CEDULA, String NOMBRE,String Correo) {
         super(CEDULA, NOMBRE);
+        this.correo=Correo;
     }
     
     public String toString(){
         return "CEDULA: "+getcedula()+" Nombre: "+getnombre();
     }
+
+    public String getCorreo() {
+        return correo;
+    }
+    
 }

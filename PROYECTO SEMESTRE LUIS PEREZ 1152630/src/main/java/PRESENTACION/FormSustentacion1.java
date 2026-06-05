@@ -18,7 +18,7 @@ public class FormSustentacion1 extends javax.swing.JFrame {
         this.myFormEmpresa=myFormEmpresa;
         initComponents();
         jComboBox1.removeAll();
-            for (String c:this.myFormEmpresa.myEmpresa.contatenarDestinoRutas()){
+            for (String c:this.myFormEmpresa.getMyEmpresa().contatenarDestinoRutas()){
             jComboBox1.addItem(c);
             } 
     }
@@ -98,7 +98,7 @@ public class FormSustentacion1 extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-jTextArea1.setText(this.myFormEmpresa.myEmpresa.listadoRuta((String) jComboBox1.getSelectedItem()));
+jTextArea1.setText(this.myFormEmpresa.getMyEmpresa().listadoRuta((String) jComboBox1.getSelectedItem()));
     }//GEN-LAST:event_jButton1ActionPerformed
 
 

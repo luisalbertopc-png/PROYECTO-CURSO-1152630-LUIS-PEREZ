@@ -181,11 +181,11 @@ public class FormReporte extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-jTextArea1.setText(myFormReporte.myEmpresa.reportePorRuta());
+jTextArea1.setText(myFormReporte.getMyEmpresa().reportePorRuta());
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-jTextArea2.setText(myFormReporte.myEmpresa.reporteCaja());
+jTextArea2.setText(myFormReporte.getMyEmpresa().reporteCaja());
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
@@ -194,7 +194,7 @@ DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 LocalDate fecha = LocalDate.parse(texto, fmt);
 String texto2 = jTextField2.getText(); 
 LocalDate fecha2 = LocalDate.parse(texto2, fmt);       
-        jTextArea3.setText(myFormReporte.myEmpresa.reportePorFechas(fecha, fecha2));
+        jTextArea3.setText(myFormReporte.getMyEmpresa().reportePorFechas(fecha, fecha2));
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed

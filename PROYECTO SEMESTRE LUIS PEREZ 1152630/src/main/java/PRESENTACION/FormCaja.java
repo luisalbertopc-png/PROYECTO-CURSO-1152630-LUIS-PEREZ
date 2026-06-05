@@ -91,7 +91,7 @@ public class FormCaja extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-jTextArea1.setText(mEmpresa.myEmpresa.abrirCaja(jTextField1.getText()));
+jTextArea1.setText(mEmpresa.getMyEmpresa().abrirCaja(jTextField1.getText()));
     }//GEN-LAST:event_jButton1ActionPerformed
 
 

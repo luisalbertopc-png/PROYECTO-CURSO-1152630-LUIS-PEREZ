@@ -70,6 +70,10 @@ private String localizacion;
     public void busLlego(Ruta myRuta){
     localizacion=myRuta.getdestino();
     }
+    
+    public void busVolvio(Ruta myRuta){
+    localizacion=myRuta.getorigen();
+    }
               
 }
 

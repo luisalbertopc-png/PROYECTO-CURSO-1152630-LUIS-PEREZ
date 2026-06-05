@@ -104,7 +104,7 @@ public class FormCancelaciones extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        jTextArea1.setText(myFormEmpresa.myEmpresa.cancelarSalida(Integer.parseInt(jTextField1.getText())));
+        jTextArea1.setText(myFormEmpresa.getMyEmpresa().cancelarSalida(Integer.parseInt(jTextField1.getText())));
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
