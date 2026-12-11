@@ -103,4 +103,3 @@ O ábrelo directamente en **NetBeans** o **IntelliJ IDEA** como proyecto Maven y
 Proyecto del curso de **Programación Orientada a Objetos** — Ingeniería de Sistemas, Universidad Francisco de Paula Santander (UFPS), Cúcuta.
 
 - **Luis Alberto Pérez Corzo** · [@Luisp-Corzo](https://github.com/Luisp-Corzo)
-- **Jesús**
